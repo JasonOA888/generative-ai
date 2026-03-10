@@ -225,6 +225,66 @@ This agent runs continuously. Cost and speed matter more than raw intelligence f
 - aiohttp for the HTTP API
 - Streamlit for the dashboard
 
+## Troubleshooting
+
+### Quick Start Checklist
+
+Before running the agent, check prerequisites:
+
+```bash
+python check_prerequisites.py
+```
+
+This will verify:
+- ✅ Python 3.10+
+- ✅ Required dependencies (aiohttp, google-adk, etc.)
+- ✅ API key is set
+
+### Common Issues
+
+**Issue: `ModuleNotFoundError: No module named 'aiohttp'`**
+
+Solution: Install dependencies
+```bash
+pip install -r requirements.txt
+```
+
+**Issue: `ModuleNotFoundError: No module named 'google'`**
+
+Solution: Install Google ADK
+```bash
+pip install google-adk google-genai
+```
+
+**Issue: Agent starts but queries fail with API errors**
+
+Solution: Verify your API key is set
+```bash
+export GOOGLE_API_KEY="your-api-key"
+# or
+export GEMINI_API_KEY="your-api-key"
+```
+
+Get your API key from [Google AI Studio](https://aistudio.google.com/).
+
+**Issue: File watcher doesn't pick up new files**
+
+Solution: Ensure the inbox directory exists
+```bash
+mkdir -p inbox
+```
+
+**Issue: Dashboard shows "Connection refused"**
+
+Solution: The agent must be running before starting the dashboard
+```bash
+# Terminal 1: Start agent
+python agent.py
+
+# Terminal 2: Start dashboard (after agent is running)
+streamlit run dashboard.py
+```
+
 ## License
 
 MIT
